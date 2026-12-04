@@ -22,6 +22,6 @@ Linking connects your Minecraft account to your Discord account. It takes about 
 - Send the code in a **direct message**, not in a server channel.
 - Don't share your code with anyone else. It's tied to your account.
 - If the bot doesn't reply, check that you can receive direct messages from server members (Discord: Privacy Settings), then try again.
-- Still stuck? Use the [Contact page](/contact) or open a ticket in **#create-a-ticket**.
+- Still stuck? Use the [Contact page](/contact) or open a ticket in **#create-ticket**.
 
 See also: [Free Rewards](/guides/free-rewards) and the [Commands Cheat Sheet](/guides/commands-cheat-sheet).

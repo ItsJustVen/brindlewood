@@ -9,14 +9,14 @@ Prefer the website? Use the [Contact page](/contact) to send a support request, 
 
 Or use the right channel in our Discord:
 
-- **#create-a-ticket** for account problems, purchases, rollbacks and anything private
+- **#create-ticket** for account problems, purchases, rollbacks and anything private
 - **#help-us** to report bugs and share suggestions
 - **#staff-apps** to apply for staff or roles
 - **#patch-notes** to see what changed
 
 For in-game help, find the **Server Guide** NPC in the spawn world at **-7, 99, 18**.
 
-**Ban appeals** go through a ticket in **#create-a-ticket**.
+**Ban appeals** go through a ticket in **#create-ticket**.
 
 ## Before you ask
 

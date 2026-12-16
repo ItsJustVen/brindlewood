@@ -10,6 +10,9 @@ export interface SiteConfig {
   minecraftVersion: string;
   javaIp: string;
   discordUrl: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  xUrl: string;
   storeUrl: string;
   mapUrl: string;
   /** Address of the forms Worker. Leave empty until it is set up. */

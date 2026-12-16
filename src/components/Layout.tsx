@@ -110,6 +110,9 @@ function Footer() {
           <FooterColumn title="Community">
             <li><a href={site.discordUrl} target="_blank" rel="noopener noreferrer">Discord</a></li>
             <li><a href={site.storeUrl} target="_blank" rel="noopener noreferrer">Store</a></li>
+            <li><a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok</a></li>
+            <li><a href={site.xUrl} target="_blank" rel="noopener noreferrer">X</a></li>
             <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer">Live map</a></li>
             <li><Link to="/news">News</Link></li>
             <li><Link to="/staff">Staff</Link></li>

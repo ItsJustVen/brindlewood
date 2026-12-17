@@ -32,15 +32,32 @@ const clean = (s) =>
     .replace(/[ \t]+/g, " ")
     .trim();
 
-// The text of a post: its message text, or the title, description and fields of its first embed.
+// Text from Discord's newer "components" layout (text displays inside containers and sections).
+function componentText(list) {
+  const out = [];
+  for (const c of list || []) {
+    if (c.type === 10 && c.content) out.push(c.content);
+    if (c.components) out.push(componentText(c.components));
+  }
+  return out.filter(Boolean).join("\n");
+}
+
+// The text of a post: its message text, a forwarded message's text, the components layout,
+// or the title, description and fields of its first embed.
 function textOf(m) {
-  if ((m.content || "").trim()) return m.content;
-  const e = (m.embeds || [])[0];
+  const src = m.message_snapshots?.[0]?.message ?? m;
+  if ((src.content || "").trim()) return src.content;
+  const comp = componentText(src.components);
+  if (comp.trim()) return comp;
+  const e = (src.embeds || [])[0];
   if (!e) return "";
   const parts = [e.title, e.description];
   for (const f of e.fields || []) parts.push(f.name, f.value);
   return parts.filter(Boolean).join("\n");
 }
+
+// Only real patch notes go on the site. "Bug fixed" notices and chat stay in Discord.
+const isPatchNote = (title) => /patch\s*notes?/i.test(title);
 
 // The date in US Eastern time, so a post made at 8 PM on the 16th is dated the 16th.
 const day = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
@@ -48,29 +65,37 @@ const day = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Amer
 const found = [];
 for (const m of messages) {
   const lines = clean(textOf(m)).split("\n").map((l) => l.trim()).filter(Boolean);
-  if (lines.length === 0) continue;
+  const who = m.author?.bot ? "a bot" : "a person";
+  if (lines.length === 0) {
+    // Log what kind of post it was, so the run log shows why it had no text.
+    const shape = `flags ${m.flags ?? 0}, ${(m.embeds || []).length} embeds, ${(m.components || []).length} components, ` +
+      `${(m.attachments || []).length} attachments, ${(m.message_snapshots || []).length} forwards, type ${m.type}`;
+    console.log(`Patch notes: skipped a post by ${who} on ${day(m.timestamp)} with no readable text (${shape}).`);
+    continue;
+  }
   const title = lines[0].slice(0, 90);
+  if (!isPatchNote(title)) {
+    console.log(`Patch notes: skipped "${title}" (${day(m.timestamp)}), not a patch note.`);
+    continue;
+  }
   let body = lines.slice(1).join("\n");
   if (body.length > 1800) body = body.slice(0, 1797).replace(/\s+\S*$/, "") + "...";
   if (!body) body = "See #patch-notes in our Discord for the details.";
   found.push({ date: day(m.timestamp), title, body });
 }
-if (found.length === 0) {
-  console.log("Patch notes: no text post found.");
-  process.exit(0);
-}
+if (found.length === 0) console.log("Patch notes: no new patch note found.");
 
 const file = new URL("../src/content/announcements.json", import.meta.url);
 const existing = existsSync(file) ? JSON.parse(readFileSync(file, "utf8") || "[]") : [];
 const key = (a) => `${a.date}|${a.title}`;
 const seen = new Set(existing.map(key));
-const merged = [...existing, ...found.filter((a) => !seen.has(key(a)))]
+const merged = [...existing.filter((a) => isPatchNote(a.title)), ...found.filter((a) => !seen.has(key(a)))]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 40);
 const next = JSON.stringify(merged, null, 2) + "\n";
 if (!existsSync(file) || readFileSync(file, "utf8") !== next) {
   writeFileSync(file, next);
-  console.log(`Patch notes: now ${merged.length} posts, newest "${merged[0].title}".`);
+  console.log(`Patch notes: now ${merged.length} posts, newest "${merged[0]?.title ?? "none"}".`);
 } else {
   console.log("Patch notes: already up to date.");
 }

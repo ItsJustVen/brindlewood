@@ -42,11 +42,11 @@ function componentText(list) {
   return out.filter(Boolean).join("\n");
 }
 
-// The text of one embed, top to bottom: author line, title, description, fields, footer line.
+// The text of one embed, top to bottom: author line, title, description, fields.
+// The footer ("BrindleWood · Patch notes") is left out so it doesn't end every note on the site.
 function embedText(e) {
   const parts = [e.author?.name, e.title, e.description];
   for (const f of e.fields || []) parts.push(f.name, f.value);
-  parts.push(e.footer?.text);
   return parts.filter(Boolean).join("\n");
 }
 
@@ -54,7 +54,9 @@ function embedText(e) {
 // or the text of its embeds.
 function textOf(m) {
   const src = m.message_snapshots?.[0]?.message ?? m;
-  if ((src.content || "").trim()) return src.content;
+  // Use the message text only if something is left after cleanup: a post whose text is just
+  // a role ping (like the patch-note ping) carries its real text in the embed.
+  if (clean(src.content || "")) return src.content;
   const comp = componentText(src.components);
   if (comp.trim()) return comp;
   return (src.embeds || []).map(embedText).filter(Boolean).join("\n");

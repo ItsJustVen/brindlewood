@@ -25,7 +25,7 @@
   "gettingStarted": [
     {
       "title": "1. Pick your race",
-      "body": "The race menu opens the first time you join, and you can't play until you choose. Four races are free. **Your race is permanent**, so choose with care.",
+      "body": "Everyone starts as a Human. Type `/races gui` to choose a different race. Four races are free. **Your race is permanent once you choose**, so read each one first.",
       "to": "/guides/choosing-your-race",
       "linkText": "How races work"
     },

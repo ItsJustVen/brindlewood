@@ -3,7 +3,7 @@ title: "How Kingdoms Work"
 category: world
 summary: "The four kingdoms, who leads them, what they offer, and how to move or lead one."
 order: 29
-updated: "2026-11-19"
+updated: "2026-12-17"
 ---
 BrindleWood has four kingdoms, one in each corner of the map. See the [Kingdoms page](/kingdoms) for pictures.
 
@@ -28,7 +28,7 @@ Your kingdom is **wherever you settle**. There is no list to sign up for. Build 
 
 ## Getting there
 
-The random teleport at spawn drops new players in a random kingdom. Want to see a particular one? Every kingdom has its own forum on our Discord (Peacefield, Rosewood, Solyra and Soul Serpents). Ask there and someone will show you around.
+The random teleport at spawn drops new players in a random kingdom. To pick one yourself, use the NPCs right outside the main castle door, to the right: they take you to roughly where each kingdom's capital is. Want someone to show you around? Every kingdom has its own forum on our Discord (Peacefield, Rosewood, Solyra and Soul Serpents). Ask there and someone will show you around.
 
 There are no server warps for the kingdoms. Use a **player warp** (`/pw`) if a player has made one, or find the corner on the [Live Map](https://map.brindlewood.net).
 

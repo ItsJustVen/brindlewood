@@ -3,11 +3,11 @@ title: "Your First Hour"
 category: getting-started
 summary: "From joining to your first claim, step by step."
 order: 0.5
-updated: "2026-11-19"
+updated: "2026-12-17"
 ---
 Here is a simple order for your first hour. Each step links to the full guide if you want more.
 
-> **The short version:** join, pick a race, claim your rewards, get a job, then claim land before you build. Everything else can wait.
+> **The short version:** join, pick a race and class, claim your rewards, get a job, then claim land before you build. Everything else can wait.
 
 ## 1. Join and accept the resource pack
 
@@ -15,11 +15,13 @@ Join with the address or friend account on the [Getting Started](/play) page. Wh
 
 ## 2. Pick your race
 
-The race menu opens by itself the first time you join, and you can't play until you choose. **Your race is permanent**, so read each one first.
+Everyone starts as a Human. Type `/races gui` to open the race menu and choose a different one. **Your race is permanent once you choose**, so read each one first.
 
 ![The Choose Your Destiny menu, where you pick your race](/screens/guide-race-menu.webp)
 
 More: [Choosing Your Race](/guides/choosing-your-race).
+
+Then pick a **class** with `/races classgui`. The class menu never opens on its own, so it's easy to miss. More: [Classes](/guides/classes).
 
 ## 3. Collect your free rewards
 
@@ -45,7 +47,7 @@ More: [The World](/guides/the-world) and [Danger Zones and Safe Zones](/guides/d
 
 ## 6. Head to the playworld and claim your land
 
-The playworld is where you build. Walk into the **RTP pond** at spawn (around 0, 97, 42) and a menu opens. Left-click the Overworld option to teleport to a random spot in a random Kingdom (it has a 5 minute cooldown). Want to see a particular Kingdom? Ask in that Kingdom's forum on our Discord and someone will show you around. When you find a spot you like, stand in the chunk and type `/claim`. Claiming is free, and you start with 1 claim and 10 chunks. **Claim before you build.** Unclaimed land can't be protected.
+The playworld is where you build. Walk into the **RTP pond** at spawn (around 0, 97, 42) and a menu opens. Left-click the Overworld option to teleport to a random spot in a random Kingdom (it has a 5 minute cooldown). Want a particular Kingdom instead? Right outside the main castle door, to the right, NPCs can take you to roughly where each Kingdom's capital is. You can also ask in that Kingdom's forum on our Discord and someone will show you around. When you find a spot you like, stand in the chunk and type `/claim`. Claiming is free, and you start with 1 claim and 10 chunks. **Claim before you build.** Unclaimed land can't be protected.
 
 ![The chat message and top bar after a chunk is added to a claim](/screens/guide-claim-chunk-added.webp)
 

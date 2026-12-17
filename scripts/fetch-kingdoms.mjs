@@ -70,11 +70,40 @@ const kingdoms = (Array.isArray(data.kingdoms) ? data.kingdoms : [])
     leader: typeof k.leader === "string" && /^[A-Za-z0-9_.\- ]{1,32}$/.test(k.leader) ? k.leader : null,
   }));
 
+// Guild names are chosen by players in game: keep plain names only.
+const safeName = (s, max) => (typeof s === "string" && /^[\p{L}\p{N} _.'&!-]{1,60}$/u.test(s) ? s.slice(0, max) : null);
+const kingdomIds = new Set(kingdoms.map((k) => k.id));
+const guilds = (Array.isArray(data.guilds) ? data.guilds : [])
+  .filter((g) => g && safeName(g.name, 32) && Number.isInteger(g.members) && g.members > 0 && !kingdomIds.has(String(g.name).toLowerCase()))
+  .map((g) => ({
+    name: safeName(g.name, 32),
+    members: g.members,
+    activeLast30Days: Number.isInteger(g.activeLast30Days) ? Math.min(Math.max(g.activeLast30Days, 0), g.members) : 0,
+  }))
+  .slice(0, 25);
+
+const minutesOk = (m) => Number.isInteger(m) && m >= 0 && m < 1440;
+const events = (Array.isArray(data.events) ? data.events : [])
+  .map((e) => {
+    const name = e && safeName(e.name, 60);
+    const w = e && e.when;
+    if (!name || !w) return null;
+    if (w.type === "daily" && minutesOk(w.minutes)) return { name, when: { type: "daily", minutes: w.minutes } };
+    if (w.type === "weekly" && minutesOk(w.minutes) && Number.isInteger(w.weekday) && w.weekday >= 0 && w.weekday <= 6)
+      return { name, when: { type: "weekly", weekday: w.weekday, minutes: w.minutes } };
+    if (w.type === "once" && typeof w.at === "string" && !Number.isNaN(Date.parse(w.at)))
+      return { name, when: { type: "once", at: new Date(w.at).toISOString() } };
+    return null;
+  })
+  .filter(Boolean)
+  .slice(0, 10);
+
 const file = new URL("../src/content/kingdomStats.json", import.meta.url);
 const old = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { kingdoms: [] };
-if (JSON.stringify(old.kingdoms) === JSON.stringify(kingdoms)) {
+const same = (a, b) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
+if (same(old.kingdoms, kingdoms) && same(old.guilds, guilds) && same(old.events, events)) {
   console.log("Kingdoms: already up to date.");
   process.exit(0);
 }
-writeFileSync(file, JSON.stringify({ updated: data.updated ?? null, kingdoms }, null, 2) + "\n");
-console.log(`Kingdoms: updated ${kingdoms.map((k) => `${k.id} ${k.members}`).join(", ") || "(none)"}.`);
+writeFileSync(file, JSON.stringify({ updated: data.updated ?? null, kingdoms, guilds, events }, null, 2) + "\n");
+console.log(`Kingdoms: updated ${kingdoms.map((k) => `${k.id} ${k.members}`).join(", ") || "(none)"}; ${guilds.length} guild(s), ${events.length} event(s).`);

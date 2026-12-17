@@ -86,6 +86,13 @@ for (const m of messages) {
       `${(m.attachments || []).length} attachments, ${(m.message_snapshots || []).length} forwards, type ${m.type}` +
       ((m.embeds || []).length ? `; embed parts ${embedShape(m)}` : "");
     console.log(`Patch notes: skipped a post by ${who} on ${day(m.timestamp)} with no readable text (${shape}).`);
+    // The start of the raw text, escaped so hidden characters show, to see what the cleanup removes.
+    const raw = (v) =>
+      JSON.stringify(String(v ?? "").slice(0, 150))
+        .replace(/[^\x20-\x7e]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+    for (const e of m.embeds || []) {
+      console.log(`  raw title ${raw(e.title)}, description ${raw(e.description)}, footer ${raw(e.footer?.text)}`);
+    }
     continue;
   }
   const title = lines[0].slice(0, 90);

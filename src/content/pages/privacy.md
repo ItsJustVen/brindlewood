@@ -1,13 +1,14 @@
 ---
 title: Privacy Policy
 summary: What BrindleWood collects, why, and how to ask for it to be removed.
-updated: "2026-11-16"
+updated: "2026-12-17"
 ---
 BrindleWood is a small, volunteer-run Minecraft community. We collect as little as we can, only to run the server safely and keep it fair. This page covers our website, our Minecraft server, our Discord server and our Discord bot.
 
 ## This website
 
-- **No accounts, no ads, no tracking cookies.** The website is a static site. We do not run analytics on it.
+- **No accounts, no ads, no tracking cookies.** The website is a static site.
+- **Visitor counts.** We use Cloudflare Web Analytics to count page views and see which pages are used. It sets no cookies, doesn't follow you to other sites, and doesn't identify you. Your browser sends Cloudflare the page address, the referring site and basic browser details, and Cloudflare can see your IP address, as any website you visit can.
 - **Server status.** The home page shows whether the server is online. To do that, your browser asks a public status service (mcstatus.io) about our server. That service can see your IP address, as any website you visit can.
 - **Discord member count.** The home page shows how many members our Discord has. To do that, your browser asks Discord's public invite service. Discord can see your IP address when it answers, as any website you visit can.
 - **Hosting.** The site is hosted by GitHub Pages and the domain is managed by Cloudflare. They may keep ordinary technical logs, under their own privacy policies.

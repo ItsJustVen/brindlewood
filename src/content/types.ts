@@ -80,6 +80,19 @@ export interface Kingdom {
   imageAlt?: string;
 }
 
+/** Filled in automatically from the game by the BrindleWood bot (see scripts/fetch-kingdoms.mjs). */
+export interface KingdomStat {
+  id: string;
+  members: number;
+  activeLast30Days: number;
+  leader: string | null;
+}
+
+export interface KingdomStats {
+  updated: string | null;
+  kingdoms: KingdomStat[];
+}
+
 export interface RuleItem extends IconCard {
   note?: string;
 }

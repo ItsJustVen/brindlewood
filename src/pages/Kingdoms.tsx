@@ -13,6 +13,7 @@ function splitLeader(description: string): { text: string; leader: string | null
 
 export default function Kingdoms() {
   usePageTitle("The Four Kingdoms");
+  const guilds = kingdomStats.guilds ?? [];
 
   return (
     <>
@@ -61,6 +62,30 @@ export default function Kingdoms() {
           })}
         </div>
       </Section>
+
+      {guilds.length > 0 && (
+        <Section
+          title="Guilds"
+          intro={
+            <>
+              Smaller groups you can join anywhere on the map. Numbers come from the game and update daily. To join
+              one, ask its members in game or on our Discord. The <Link to="/guides/guilds">guilds guide</Link> explains how
+              they work.
+            </>
+          }
+        >
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {guilds.map((g) => (
+              <li key={g.name} className="rounded-xl border border-panel2 bg-panel px-5 py-4">
+                <p className="text-lg font-bold">{g.name}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {g.members} {g.members === 1 ? "member" : "members"} · {g.activeLast30Days} active in the last 30 days
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {home.kingdomFacts && (
         <Section

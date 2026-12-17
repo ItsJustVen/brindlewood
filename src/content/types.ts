@@ -93,9 +93,28 @@ export interface KingdomStat {
   leader: string | null;
 }
 
+export interface GuildStat {
+  name: string;
+  members: number;
+  activeLast30Days: number;
+}
+
+/** When a scheduled event runs. Minutes are minutes after midnight, Eastern time. Weekday 0 is Sunday. */
+export type EventWhen =
+  | { type: "daily"; minutes: number }
+  | { type: "weekly"; weekday: number; minutes: number }
+  | { type: "once"; at: string };
+
+export interface PublicEvent {
+  name: string;
+  when: EventWhen;
+}
+
 export interface KingdomStats {
   updated: string | null;
   kingdoms: KingdomStat[];
+  guilds?: GuildStat[];
+  events?: PublicEvent[];
 }
 
 export interface RuleItem extends IconCard {

@@ -164,11 +164,11 @@ export default function Home() {
         </div>
         {home.leaderCta && (
           <p className="mt-4 text-muted">
-            Rosewood and Subterra have no leader yet.{" "}
+            Rosewood has no leader yet.{" "}
             <a href={site.discordUrl} target="_blank" rel="noopener noreferrer">
               {home.leaderCta.linkText}
             </a>{" "}
-            to lead one.
+            to lead it.
           </p>
         )}
       </Section>

@@ -10,7 +10,7 @@ style: photos
 ![Peacefield](/screens/peacefield.webp)
 ![Rosewood](/screens/rosewood.webp)
 ![Solyra, the southwest kingdom](/screens/solyra.webp)
-![Subterra](/screens/subterra.webp)
+![Soul Serpents](/screens/subterra.webp)
 
 ## Spawn
 

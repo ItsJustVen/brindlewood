@@ -17,7 +17,7 @@ export default function Kingdoms() {
   return (
     <>
       <PageHead title="The Four Kingdoms" eyebrow="One in each corner of the map">
-        Two are settled and two are waiting for a founder. Your kingdom is wherever you settle, and you can move later.
+        Three are settled and one is waiting for a founder. Your kingdom is wherever you settle, and you can move later.
       </PageHead>
 
       <Section>

@@ -42,19 +42,33 @@ function componentText(list) {
   return out.filter(Boolean).join("\n");
 }
 
+// The text of one embed, top to bottom: author line, title, description, fields, footer line.
+function embedText(e) {
+  const parts = [e.author?.name, e.title, e.description];
+  for (const f of e.fields || []) parts.push(f.name, f.value);
+  parts.push(e.footer?.text);
+  return parts.filter(Boolean).join("\n");
+}
+
 // The text of a post: its message text, a forwarded message's text, the components layout,
-// or the title, description and fields of its first embed.
+// or the text of its embeds.
 function textOf(m) {
   const src = m.message_snapshots?.[0]?.message ?? m;
   if ((src.content || "").trim()) return src.content;
   const comp = componentText(src.components);
   if (comp.trim()) return comp;
-  const e = (src.embeds || [])[0];
-  if (!e) return "";
-  const parts = [e.title, e.description];
-  for (const f of e.fields || []) parts.push(f.name, f.value);
-  return parts.filter(Boolean).join("\n");
+  return (src.embeds || []).map(embedText).filter(Boolean).join("\n");
 }
+
+// Which parts each embed has, for the log, e.g. "rich: image, footer".
+const embedShape = (m) =>
+  (m.embeds || [])
+    .map((e) => {
+      const has = ["author", "title", "description", "fields", "footer", "image", "thumbnail", "video", "url"]
+        .filter((k) => (Array.isArray(e[k]) ? e[k].length : e[k]));
+      return `${e.type || "embed"}: ${has.join(", ") || "nothing"}`;
+    })
+    .join("; ");
 
 // Only real patch notes go on the site. "Bug fixed" notices and chat stay in Discord.
 const isPatchNote = (title) => /patch\s*notes?/i.test(title);
@@ -69,7 +83,8 @@ for (const m of messages) {
   if (lines.length === 0) {
     // Log what kind of post it was, so the run log shows why it had no text.
     const shape = `flags ${m.flags ?? 0}, ${(m.embeds || []).length} embeds, ${(m.components || []).length} components, ` +
-      `${(m.attachments || []).length} attachments, ${(m.message_snapshots || []).length} forwards, type ${m.type}`;
+      `${(m.attachments || []).length} attachments, ${(m.message_snapshots || []).length} forwards, type ${m.type}` +
+      ((m.embeds || []).length ? `; embed parts ${embedShape(m)}` : "");
     console.log(`Patch notes: skipped a post by ${who} on ${day(m.timestamp)} with no readable text (${shape}).`);
     continue;
   }

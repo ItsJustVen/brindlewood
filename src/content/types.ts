@@ -78,6 +78,8 @@ export interface Kingdom {
   description: string;
   image?: string;
   imageAlt?: string;
+  /** The in-game guild (BetterTeams team) for this kingdom, when it differs from the id. */
+  team?: string;
 }
 
 /** Filled in automatically from the game by the BrindleWood bot (see scripts/fetch-kingdoms.mjs). */

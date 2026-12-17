@@ -124,7 +124,7 @@
   },
   "leaderCta": {
     "title": "Lead a Kingdom",
-    "body": "Rosewood in the northeast and Subterra in the southeast have no leader yet. Open a ticket in our Discord with a name, a theme and how you plan to rule. You can rename the kingdom to fit your theme.",
+    "body": "Rosewood in the northeast has no leader yet. Open a ticket in our Discord with a name, a theme and how you plan to rule. You can rename the kingdom to fit your theme.",
     "linkText": "Open a ticket in Discord"
   },
   "highlights": [
@@ -215,7 +215,7 @@
     },
     {
       "title": "Settle a kingdom",
-      "body": "There is one kingdom in each corner of the map. Claim land, build a home and share a guild bank. Two kingdoms still need a leader, and you could be it.",
+      "body": "There is one kingdom in each corner of the map. Claim land, build a home and share a guild bank. One kingdom still needs a leader, and you could be it.",
       "image": "screens/solyra.webp",
       "imageAlt": "A village of sandstone and terracotta buildings in Solyra",
       "to": "/kingdoms",

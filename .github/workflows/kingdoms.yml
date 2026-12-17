@@ -24,7 +24,7 @@ jobs:
       - name: Fetch kingdom numbers
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          # The #bot-logs channel, where the bot keeps the pinned data message.
+          # The #bot-logs channel, where the bot posts the data each night.
           KINGDOM_DATA_CHANNEL_ID: "1567744234168258770"
         run: node scripts/fetch-kingdoms.mjs
       - name: Publish if it changed

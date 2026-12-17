@@ -1,5 +1,5 @@
 // Copies the bot's nightly kingdom numbers from Discord into src/content/kingdomStats.json.
-// The BrindleWood bot keeps one pinned message in #bot-logs that starts with "BW-KINGDOM-DATA v1"
+// The BrindleWood bot posts one message in #bot-logs each night that starts with "BW-KINGDOM-DATA v1"
 // and holds the numbers as JSON: members, members seen in the last 30 days, and the leader per kingdom.
 // Needs DISCORD_BOT_TOKEN (the same secret patch notes use) and KINGDOM_DATA_CHANNEL_ID.
 // If anything is missing or Discord does not answer, the site is left unchanged.
@@ -19,20 +19,30 @@ const api = async (path) => {
   return res.json();
 };
 
-// The pinned message first; if pins can't be read, the most recent 100 messages.
+// The bot posts a fresh copy each night in #bot-logs, so look back through the newest messages
+// (up to 1,000, newest first). Pins are checked too, in case the message is ever pinned.
 async function findMessage() {
-  const tries = [
-    async () => (await api(`/channels/${channel}/messages/pins?limit=50`)).items.map((i) => i.message),
-    async () => api(`/channels/${channel}/pins`),
-    async () => api(`/channels/${channel}/messages?limit=100`),
-  ];
-  for (const t of tries) {
+  const has = (m) => (m.content || "").startsWith(MARKER);
+  try {
+    const pins = (await api(`/channels/${channel}/messages/pins?limit=50`)).items.map((i) => i.message);
+    const found = pins.find(has);
+    if (found) return found;
+  } catch (e) {
+    console.log(`Kingdoms: ${e.message}`);
+  }
+  let before = "";
+  for (let page = 0; page < 10; page++) {
+    let batch;
     try {
-      const found = (await t()).find((m) => (m.content || "").startsWith(MARKER));
-      if (found) return found;
+      batch = await api(`/channels/${channel}/messages?limit=100${before ? `&before=${before}` : ""}`);
     } catch (e) {
       console.log(`Kingdoms: ${e.message}`);
+      return null;
     }
+    const found = batch.find(has);
+    if (found) return found;
+    if (batch.length < 100) return null;
+    before = batch[batch.length - 1].id;
   }
   return null;
 }

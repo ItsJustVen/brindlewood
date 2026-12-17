@@ -3,11 +3,11 @@ title: "Pets and Mounts"
 category: extras
 summary: "Pets follow you around. Mounts can be ridden."
 order: 74
-updated: "2026-11-05"
+updated: "2026-12-17"
 ---
 **Where to get them:** the [CoinShop](/guides/coinshop). Prices are in coins.
 
-- Veggie pets (carrot, potato, onion, broccoli, eggplant, tomato): 350 coins each
+- Veggie pets (carrot, onion, broccoli, eggplant): 350 coins each
 - Dinosaur pets: 800 coins each
 - Dragon mount: 3,500 coins
 

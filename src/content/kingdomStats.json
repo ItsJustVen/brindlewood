@@ -1,11 +1,42 @@
 {
-  "updated": "2026-12-17T01:37:24.416Z",
+  "updated": "2026-12-17T05:02:09.966Z",
   "kingdoms": [
     {
       "id": "solyra",
       "members": 9,
       "activeLast30Days": 7,
       "leader": null
+    }
+  ],
+  "guilds": [
+    {
+      "name": "friends",
+      "members": 2,
+      "activeLast30Days": 2
+    },
+    {
+      "name": "crusaders",
+      "members": 1,
+      "activeLast30Days": 0
+    },
+    {
+      "name": "lucasry",
+      "members": 1,
+      "activeLast30Days": 0
+    },
+    {
+      "name": "velgard",
+      "members": 1,
+      "activeLast30Days": 0
+    }
+  ],
+  "events": [
+    {
+      "name": "Evening Key Drop",
+      "when": {
+        "type": "daily",
+        "minutes": 1350
+      }
     }
   ]
 }

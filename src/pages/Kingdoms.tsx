@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import PageHead from "../components/PageHead";
 import Section from "../components/Section";
-import { home, kingdoms, site } from "../content";
+import { home, kingdomStats, kingdoms, site } from "../content";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { asset } from "../lib/text";
 
@@ -23,7 +23,11 @@ export default function Kingdoms() {
       <Section>
         <div className="grid gap-14 sm:gap-20">
           {kingdoms.map((k, i) => {
-            const { text, leader } = splitLeader(k.description);
+            const typed = splitLeader(k.description);
+            const live = kingdomStats.kingdoms.find((s) => s.id === k.id);
+            // Numbers and the leader come from the game when the bot has them; otherwise the typed text is used.
+            const text = typed.text;
+            const leader = live?.leader ?? typed.leader;
             return (
               <article
                 key={k.id}
@@ -44,6 +48,12 @@ export default function Kingdoms() {
                   <p className="mt-2 inline-block rounded-full border border-ember/50 px-3 py-0.5 text-sm font-bold text-ember">
                     {leader ? `Led by ${leader}` : "Needs a leader"}
                   </p>
+                  {live && (
+                    <p className="mt-3 text-sm font-semibold">
+                      {live.members} {live.members === 1 ? "member" : "members"} ·{" "}
+                      {live.activeLast30Days} active in the last 30 days
+                    </p>
+                  )}
                   <p className="mt-3 text-muted">{text}</p>
                 </div>
               </article>

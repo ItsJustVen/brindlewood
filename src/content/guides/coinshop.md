@@ -3,7 +3,7 @@ title: "The CoinShop"
 category: economy
 summary: "What coins buy: keys, boosters, commands, cosmetics and ranks."
 order: 34
-updated: "2026-11-05"
+updated: "2026-12-17"
 ---
 To open the CoinShop, talk to the CoinShop NPC at spawn, or use `/coinshop`.
 
@@ -17,6 +17,7 @@ To open the CoinShop, talk to the CoinShop NPC at spawn, or use `/coinshop`.
 | Rare | 100 coins |
 | Epic | 200 coins |
 | Superior | 400 coins |
+| Cosmetics | 1,500 coins |
 
 ## Boosters
 
@@ -36,6 +37,8 @@ The CoinShop NPC is in the spawn world at **-13, 99, 16**. You can also type `/c
 | `/enderchest` | 500 coins |
 
 > Tip: you can unlock these for free by levelling. See [Character Levels](/guides/character-levels).
+
+The same menu also sells a **Claim Fly Voucher** for **1,000 coins**. It permanently unlocks `/claim fly`, so you can fly inside claims. See [Claiming Land](/guides/claiming-land).
 
 ## Cosmetics (100 coins each)
 

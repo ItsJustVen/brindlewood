@@ -31,8 +31,9 @@
     "name": "Soul Serpents",
     "corner": "Southeast",
     "summary": "We've sold our souls long ago for freedom and power.",
-    "description": "We've sold our souls long ago for freedom and power. We are the Soul Serpents.",
+    "description": "We've sold our souls long ago for freedom and power. We are the Soul Serpents. Leader: BR_FiRe_HuSk_KiL.",
     "image": "screens/subterra.webp",
-    "imageAlt": "Floating islands above a forest of giant mushrooms in the Soul Serpents' corner"
+    "imageAlt": "Floating islands above a forest of giant mushrooms in the Soul Serpents' corner",
+    "team": "soulserpents"
   }
 ]

@@ -24,7 +24,7 @@ export default function Kingdoms() {
         <div className="grid gap-14 sm:gap-20">
           {kingdoms.map((k, i) => {
             const typed = splitLeader(k.description);
-            const live = kingdomStats.kingdoms.find((s) => s.id === k.id);
+            const live = kingdomStats.kingdoms.find((s) => s.id === (k.team ?? k.id));
             // Numbers and the leader come from the game when the bot has them; otherwise the typed text is used.
             const text = typed.text;
             const leader = live?.leader ?? typed.leader;

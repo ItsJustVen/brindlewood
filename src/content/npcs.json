@@ -630,6 +630,42 @@
   "z": 4
  },
  {
+  "id": "kingdom_peacefield",
+  "name": "Kingdom: Peacefield",
+  "category": "travel",
+  "guide": "how-kingdoms-work",
+  "x": -18,
+  "y": 99,
+  "z": 6
+ },
+ {
+  "id": "kingdom_rosewood",
+  "name": "Kingdom: Rosewood",
+  "category": "travel",
+  "guide": "how-kingdoms-work",
+  "x": -15,
+  "y": 99,
+  "z": 6
+ },
+ {
+  "id": "kingdom_solyra",
+  "name": "Kingdom: Solyra",
+  "category": "travel",
+  "guide": "how-kingdoms-work",
+  "x": -24,
+  "y": 99,
+  "z": 6
+ },
+ {
+  "id": "kingdom_subterra",
+  "name": "Kingdom: Soul Serpents",
+  "category": "travel",
+  "guide": "how-kingdoms-work",
+  "x": -21,
+  "y": 99,
+  "z": 6
+ },
+ {
   "id": "spawn_jobs",
   "name": "Jobs Menu",
   "category": "services",

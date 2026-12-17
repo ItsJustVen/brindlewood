@@ -1,4 +1,11 @@
 {
-  "updated": null,
-  "kingdoms": []
+  "updated": "2026-12-17T01:37:24.416Z",
+  "kingdoms": [
+    {
+      "id": "solyra",
+      "members": 9,
+      "activeLast30Days": 7,
+      "leader": null
+    }
+  ]
 }

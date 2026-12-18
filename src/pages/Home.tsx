@@ -27,18 +27,27 @@ export default function Home() {
           width={1600}
           height={900}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+        />
+        {/* Shade only where the text sits, so the castle itself stays bright. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 lg:hidden"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(18,22,31,0.35) 0%, rgba(18,22,31,0.55) 40%, rgba(18,22,31,0.85) 75%, #12161f 100%)",
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className="absolute inset-0 hidden lg:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(18,22,31,0.94) 0%, rgba(18,22,31,0.78) 45%, rgba(18,22,31,0.35) 100%), linear-gradient(to bottom, rgba(18,22,31,0) 70%, #12161f 100%)",
+              "linear-gradient(90deg, rgba(18,22,31,0.82) 0%, rgba(18,22,31,0.45) 45%, rgba(18,22,31,0.08) 100%), linear-gradient(to bottom, rgba(18,22,31,0) 75%, #12161f 100%)",
           }}
         />
-        <div className="relative mx-auto grid w-[min(1100px,92%)] items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-20">
-          <div>
+        <div className="relative mx-auto grid w-[min(1100px,92%)] items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-24">
+          <div className="[text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
             <p className="eyebrow mb-3">{home.hero.eyebrow}</p>
             <h1 className="text-4xl font-black sm:text-5xl lg:text-6xl">
               {home.hero.headline}

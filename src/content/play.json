@@ -49,7 +49,7 @@
     }
   ],
   "faqHeading": "FAQ",
-  "introSub": "Works on Java and Bedrock, Minecraft 26.2 and above.",
+  "introSub": "Works on Java and Bedrock, Minecraft 26.3 and above.",
   "firstHour": {
     "text": "Want the full walkthrough?",
     "linkText": "Read Your First Hour"
@@ -58,7 +58,7 @@
   "trouble": [
     {
       "title": "Version mismatch or can't connect",
-      "body": "Update Minecraft to 26.2 or newer, then try again. Java players should also double check the address."
+      "body": "Update Minecraft to 26.3 or newer, then try again. Java players should also double check the address."
     },
     {
       "title": "Resource pack looks stuck",

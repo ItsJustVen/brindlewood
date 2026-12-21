@@ -199,7 +199,8 @@ export default function Home() {
             {discord && latest && <span> · </span>}
             {latest && (
               <>
-                Latest: {latest.title} ({latest.date}) · <Link to="/news">News and patch notes</Link>
+                Latest: {latest.title}
+                {/\d{4}/.test(latest.title) ? "" : ` (${latest.date})`} · <Link to="/news">News and patch notes</Link>
               </>
             )}
           </p>

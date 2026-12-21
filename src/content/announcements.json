@@ -11,7 +11,7 @@
   },
   {
     "date": "2026-12-05",
-    "title": "Patch Notes · December 5, 2026 ping",
+    "title": "Patch Notes · December 5, 2026",
     "body": "Added\n• 4 new armor sets are now in the game\n• Claim Fly is now in the /coinshop. It lets you fly inside your own claims only. It does not work anywhere outside your claims.\nChanged\n• Cosmetic crate previews now use one shared menu layout\nFixed\n• Java textures fixed across the server\n• Cosmetic crate menus (Soul Reaper and the other cosmetic crates) are now centered on Java and Bedrock (BUG-0021)\n• God Gear crate rewards showed as player heads with question marks; they now show the real items (BUG-0023)\n• God Gear, Soul Skull and Galaxy crates showed as paper, and as deepslate ore when placed, on Java. They now use the same crate model as the other cosmetic crates (BUG-0022)\n• The three crates above are now solid, so they are much easier to hit and open\n• Spawners: \"you don't have permission\" when right-clicking a placed spawner (BUG-0020)\n• Feral Fox Headband now behaves like a real helmet: it can be enchanted and repaired, and it no longer takes damage near spawners (BUG-0019)\n• Excellent Enchants list: \"no permission\" when members used the command (BUG-0018)\nRemoved\n• Nothing removed this patch\nBalance\n• No balance changes this patch"
   },
   {

@@ -72,6 +72,10 @@ const embedShape = (m) =>
     })
     .join("; ");
 
+// A role ping in the title line can leave a stray "ping" word at the end once cleaned up.
+// Removing it keeps titles tidy, and keeps an already-fixed title from coming back as a duplicate.
+const tidyTitle = (t) => t.replace(/\s+ping$/i, "").trim();
+
 // Only real patch notes go on the site. "Bug fixed" notices and chat stay in Discord.
 const isPatchNote = (title) => /patch\s*notes?/i.test(title);
 
@@ -97,7 +101,7 @@ for (const m of messages) {
     }
     continue;
   }
-  const title = lines[0].slice(0, 90);
+  const title = tidyTitle(lines[0]).slice(0, 90);
   if (!isPatchNote(title)) {
     console.log(`Patch notes: skipped "${title}" (${day(m.timestamp)}), not a patch note.`);
     continue;
@@ -111,7 +115,7 @@ if (found.length === 0) console.log("Patch notes: no new patch note found.");
 
 const file = new URL("../src/content/announcements.json", import.meta.url);
 const existing = existsSync(file) ? JSON.parse(readFileSync(file, "utf8") || "[]") : [];
-const key = (a) => `${a.date}|${a.title}`;
+const key = (a) => `${a.date}|${tidyTitle(a.title)}`;
 const seen = new Set(existing.map(key));
 const merged = [...existing.filter((a) => isPatchNote(a.title)), ...found.filter((a) => !seen.has(key(a)))]
   .sort((a, b) => b.date.localeCompare(a.date))

@@ -17,14 +17,23 @@ export function fill(text: string): string {
   return text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 }
 
-/** Renders text with **bold** sections and {tokens} filled in. */
+/** Renders text with **bold** and `code` sections and {tokens} filled in. */
 export function RichText({ text }: { text: string }) {
   const parts = fill(text).split("**");
   return (
     <>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>,
-      )}
+      {parts.map((part, i) => {
+        const inner = part.split("`").map((bit, j) =>
+          j % 2 === 1 ? (
+            <code key={j} className="rounded bg-panel2 px-1.5 py-0.5 text-[0.92em] text-ember">
+              {bit}
+            </code>
+          ) : (
+            <Fragment key={j}>{bit}</Fragment>
+          ),
+        );
+        return i % 2 === 1 ? <strong key={i}>{inner}</strong> : <Fragment key={i}>{inner}</Fragment>;
+      })}
     </>
   );
 }

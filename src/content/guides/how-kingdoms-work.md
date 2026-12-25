@@ -3,14 +3,14 @@ title: "How Kingdoms Work"
 category: world
 summary: "The four kingdoms, who leads them, what they offer, and how to move or lead one."
 order: 29
-updated: "2026-12-17"
+updated: "2026-12-25"
 ---
 BrindleWood has four kingdoms, one in each corner of the map. See the [Kingdoms page](/kingdoms) for pictures.
 
 | Kingdom | Corner | Leader |
 | --- | --- | --- |
 | Peacefield | Northwest | Neptunes_Revenge |
-| Rosewood | Northeast | Open |
+| Rosewood | Northeast | BR_EtherealRelix |
 | Solyra | Southwest | BR_ItsJustVen596 |
 | Soul Serpents | Southeast | BR_FiRe_HuSk_KiL |
 
@@ -38,8 +38,6 @@ You can move any time, but you can only bring what fits in your **inventory and 
 
 ## Leading a kingdom
 
-Rosewood has no leader yet. To take it, open a ticket in our Discord with a **name**, a **theme** and **how you plan to rule**. A new leader can rename the kingdom to fit their theme.
-
-Leaders run their kingdom with the normal [guild commands](/guides/guilds), the same ones any guild uses.
+All four kingdoms have a leader right now. Leaders run their kingdom with the normal [guild commands](/guides/guilds), the same ones any guild uses.
 
 See also: [NPCs: Who's Who in Aldoria](/guides/npcs).

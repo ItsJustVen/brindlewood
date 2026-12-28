@@ -9,7 +9,7 @@ BrindleWood has four kingdoms, one in each corner of the map. See the [Kingdoms 
 
 | Kingdom | Corner | Leader |
 | --- | --- | --- |
-| Peacefield | Northwest | Neptunes_Revenge |
+| Peacefield | Northwest | Neptunez_Revenge |
 | Rosewood | Northeast | YvgGhost |
 | Solyra | Southwest | BR_ItsJustVen596 |
 | Soul Serpents | Southeast | BR_FiRe_HuSk_KiL |

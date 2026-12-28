@@ -3,14 +3,14 @@ title: "How Kingdoms Work"
 category: world
 summary: "The four kingdoms, who leads them, what they offer, and how to move or lead one."
 order: 29
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 BrindleWood has four kingdoms, one in each corner of the map. See the [Kingdoms page](/kingdoms) for pictures.
 
 | Kingdom | Corner | Leader |
 | --- | --- | --- |
 | Peacefield | Northwest | Neptunes_Revenge |
-| Rosewood | Northeast | BR_EtherealRelix |
+| Rosewood | Northeast | YvgGhost |
 | Solyra | Southwest | BR_ItsJustVen596 |
 | Soul Serpents | Southeast | BR_FiRe_HuSk_KiL |
 
